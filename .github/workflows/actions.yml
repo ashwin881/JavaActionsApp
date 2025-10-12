@@ -27,3 +27,13 @@ jobs:
         with:
           name: spring-boot-app
           path: target/*.jar
+
+  download:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v5
+        with:
+          name: spring-boot-app
