@@ -4,4 +4,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Print name
-        run: echo "{{github.actor}}
+        run: echo "{{github.actor}}"
