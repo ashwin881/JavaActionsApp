@@ -1,5 +1,4 @@
 on:
-  push:
   workflow_dispatch:
 jobs:
 
@@ -25,7 +24,7 @@ jobs:
         run: mvn clean package
 
       - name: Upload JAR artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: spring-boot-app
           path: target/*.jar
@@ -33,7 +32,6 @@ jobs:
   download:
     needs: build
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch'
     steps:
       - name: Download artifact
         uses: actions/download-artifact@v5
